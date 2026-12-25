@@ -294,6 +294,21 @@ $data['projects'] = [
         'links'          => [['label' => 'Lihat Dashboard', 'url' => 'http://localhost/LAP_Fulan/index.php']],
         
     ],
+     [
+        'id'             => 'Lab Ethical Hacking ',
+        'category'       => 'Aplikasi',
+        'category_label' => 'Aplikasi',
+        'year'           => '2025',
+        'title'          => 'Lab Ethical Hacking ',
+        
+        'summary'        => 'Lab Ethical Hacking Berisi tools (penetration tester) lab hanya bisa dijalankan di kali linux',
+        
+        'tools'          => ['sqlmap','brup suit', 'Nmap', 'Metasploit Framework','ExploitDB'],
+        'image'          => 'assets/img/lap3.png',
+        'image_alt'      => '',
+        'links'          => [['label' => 'Lihat Dashboard', 'url' => '']],
+        
+    ],
    
 ];
 
