@@ -3,14 +3,32 @@
  * Helper functions untuk keamanan, formatting, ikon SVG, dan manajemen pesan.
  */
 
-if (session_status() === PHP_SESSION_NONE) {
+/**
+ * Mulai session hanya saat benar-benar dibutuhkan (mis. CSRF token).
+ */
+function ensure_session(): void
+{
+    if (session_status() !== PHP_SESSION_NONE) {
+        return;
+    }
+
     $currentSavePath = session_save_path();
     $fallbackSessionDir = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'storage' . DIRECTORY_SEPARATOR . 'sessions';
     if ($currentSavePath === '' || !is_dir($currentSavePath) || !is_writable($currentSavePath)) {
-        if (!is_dir($fallbackSessionDir)) {
-            mkdir($fallbackSessionDir, 0755, true);
+        if (!is_dir($fallbackSessionDir) && is_writable(dirname(__DIR__))) {
+            @mkdir($fallbackSessionDir, 0755, true);
         }
-        session_save_path($fallbackSessionDir);
+        if (is_dir($fallbackSessionDir) && is_writable($fallbackSessionDir)) {
+            session_save_path($fallbackSessionDir);
+        } else {
+            $tmpSessionDir = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'sessions';
+            if (!is_dir($tmpSessionDir)) {
+                @mkdir($tmpSessionDir, 0700, true);
+            }
+            if (is_dir($tmpSessionDir) && is_writable($tmpSessionDir)) {
+                session_save_path($tmpSessionDir);
+            }
+        }
     }
     session_start();
 }
@@ -28,6 +46,7 @@ function e(?string $value): string
  */
 function csrf_token(): string
 {
+    ensure_session();
     if (empty($_SESSION['csrf_token'])) {
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
     }
@@ -39,6 +58,7 @@ function csrf_token(): string
  */
 function verify_csrf(?string $token): bool
 {
+    ensure_session();
     if (empty($_SESSION['csrf_token']) || empty($token)) {
         return false;
     }
