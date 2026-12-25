@@ -275,7 +275,7 @@ $data['projects'] = [
         
         'tools'          => ['sqlmap','brup suit', 'Nmap', 'Metasploit Framework'],
         'image'          => 'assets/img/lap1.png',
-        'image_alt'      => 'Use case diagram sistem perpustakaan',
+        'image_alt'      => '',
         'links'          => [['label' => 'Lihat Dashboard', 'url' => 'http://localhost/lap_fulan23/public/login.php']],
         
     ],
@@ -290,7 +290,7 @@ $data['projects'] = [
         
         'tools'          => ['sqlmap','brup suit', 'Nmap', 'Metasploit Framework','ExploitDB'],
         'image'          => 'assets/img/lap2.png',
-        'image_alt'      => 'Use case diagram sistem perpustakaan',
+        'image_alt'      => '',
         'links'          => [['label' => 'Lihat Dashboard', 'url' => 'http://localhost/LAP_Fulan/index.php']],
         
     ],
